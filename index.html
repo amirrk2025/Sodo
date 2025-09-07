@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کسب‌وکار‌ساز هوشمند | ساخت فروشگاه اینترنتی خودکار</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4035CD;
+            --secondary: #4C1F7A;
+            --accent: #FF6B6B;
+            --light: #F5F5F6;
+            --dark: #15133C;
+            --success: #20BF6B;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --bg: #F5F5F6;
+            --card-bg: #FFFFFF;
+            --text: #333;
+            --text-light: #666;
+            --shadow: rgba(64, 53, 205, 0.08);
+            --header-bg: rgba(245, 245, 246, 0.95);
+            --footer-bg: #15133C;
+            --section-bg: #FFFFFF;
+            --section-alt: #F5F5F6;
+        }
+
+        .dark-mode {
+            --primary: #5A4FE3;
+            --secondary: #7A3FB8;
+            --bg: #0D0B24;
+            --card-bg: #1E1C48;
+            --text: #F5F5F6;
+            --text-light: #A0A8C3;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --header-bg: rgba(21, 19, 60, 0.95);
+            --footer-bg: #0D0B24;
+            --section-bg: #15133C;
+            --section-alt: #1E1C48;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.8;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 2000;
+            background: var(--card-bg);
+            border-radius: 50px;
+            padding: 8px;
+            box-shadow: 0 5px 15px var(--shadow);
+            display: flex;
+            cursor: pointer;
+            margin-left: 40px;
+            margin-top: -7px;
+        }
+
+        .theme-toggle i {
+            font-size: 1.2rem;
+            padding: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        nav{
+            margin: auto;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: var(--transition);
+            border-radius: 10px;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(64, 53, 205, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(64, 53, 205, 0.3);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 10;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            width: 280px;
+            background: var(--card-bg);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+            padding: 100px 30px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--primary);
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%234035CD" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom no-repeat, var(--bg);
+            background-size: contain;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+
+        .hero-image {
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 700px;
+            z-index: 1;
+            animation: float 8s ease-in-out infinite;
+            filter: drop-shadow(0 30px 20px rgba(0, 0, 0, 0.2));
+            border-radius: 20px;
+            margin-right: auto;
+            margin-top: auto;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-55%) translateX(10px); }
+            100% { transform: translateY(-50%) translateX(0); }
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px var(--shadow);
+            min-width: 150px;
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 5%;
+            background: var(--section-bg);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            line-height: 1.8;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+            margin-top: 4rem;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px var(--shadow);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 5%;
+            background: var(--section-alt);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px var(--shadow);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 2;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .feature-icon {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-content {
+            padding: 2rem;
+        }
+
+        .feature-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .feature-content p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .read-more:hover {
+            gap: 10px;
+        }
+
+        .read-more i {
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 8rem 5%;
+            background: var(--section-bg);
+        }
+
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 350px;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pricing-card.popular {
+            transform: scale(1.05);
+            border: 2px solid var(--primary);
+            box-shadow: 0 20px 40px rgba(64, 53, 205, 0.2);
+            z-index: 2;
+        }
+
+        .pricing-card.popular .pricing-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .pricing-card.popular .pricing-title {
+            color: white;
+        }
+
+        .pricing-card.popular .price {
+            color: white;
+        }
+
+        .pricing-header {
+            padding: 2rem;
+            text-align: center;
+            background: var(--section-alt);
+        }
+
+        .pricing-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .pricing-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 1.5rem 0;
+            color: var(--primary);
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            font-weight: normal;
+        }
+
+        .pricing-features {
+            padding: 2rem;
+        }
+
+        .pricing-features ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li i {
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 8rem 5%;
+            background: var(--section-alt);
+            position: relative;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .process-steps:before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 0;
+        }
+
+        .step {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            width: 23%;
+            z-index: 1;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+        }
+
+        .step:hover {
+            transform: translateY(-15px);
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .step p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .step .read-more {
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 8rem 5%;
+            background: var(--section-bg);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .testimonial-card:before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(64, 53, 205, 0.1);
+            font-family: serif;
+        }
+
+        .testimonial-content {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,128L48,138.7C96,149,192,171,288,170.7C384,171,480,149,576,138.7C672,128,768,128,864,149.3C960,171,1056,213,1152,208C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom no-repeat;
+            background-size: cover;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 6rem 5% 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-info i {
+            font-size: 1.3rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-top: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 700px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.8rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 30px;
+            color: var(--text);
+        }
+
+        .modal-body p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .modal-body ul {
+            padding-right: 20px;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-body li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 5rem;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                margin-bottom: 4rem;
+            }
+
+            .hero-image {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: 100%;
+                margin-top: 2rem;
+            }
+
+            .stats {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .pricing-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+
+            .process-steps {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+
+            .process-steps:before {
+                display: none;
+            }
+
+            .step {
+                width: 100%;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta h2 {
+                font-size: 2.2rem;
+            }
+
+            .cta p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta-button, .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Theme Toggle -->
+<div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+</div>
+
+<!-- Header -->
+<header>
+    <div class="logo">
+        <div class="logo-text">کسب‌وکار‌ساز هوشمند</div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#home">خانه</a></li>
+            <li><a href="#about">درباره ما</a></li>
+            <li><a href="#features">امکانات</a></li>
+            <li><a href="#pricing">تعرفه‌ها</a></li>
+            <li><a href="#contact">تماس</a></li>
+        </ul>
+    </nav>
+
+    <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" id="closeMenu">
+        <i class="fas fa-times"></i>
+    </button>
+    <a href="#home">خانه</a>
+    <a href="#about">درباره ما</a>
+    <a href="#features">امکانات</a>
+    <a href="#pricing">تعرفه‌ها</a>
+    <a href="#contact">تماس</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <h1>ساخت خودکار کسب‌وکار اینترنتی در ۲۴ ساعت</h1>
+        <p>بدون نیاز به مهارت فنی، زمان یا دانش تخصصی. تنها با یک سرمایه‌گذاری، صاحب یک سیستم پول‌ساز خودکار شوید.</p>
+        <button class="cta-button">رزرو فروشگاه نمونه</button>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">۲۰+</div>
+                <div class="stat-label">فروشگاه فعال</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">۱۰۰٪</div>
+                <div class="stat-label">سیستم خودکار</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">۰</div>
+                <div class="stat-label">نیاز به مهارت</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">۹۸٪</div>
+                <div class="stat-label">رضایت مشتریان</div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?q=80&w=1000" alt="Automated Business System" style="width:100%;">
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <h2 class="section-title">کسب‌وکار‌ساز هوشمند چیست؟</h2>
+    <p class="section-subtitle">پلتفرمی انقلابی که با ترکیب هوش مصنوعی و فناوری‌های روز دنیا، کسب‌وکارهای اینترنتی را به‌طور کامل خودکار می‌سازد</p>
+
+    <div class="about-content">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000" alt="About Us" style="width:100%;">
+        </div>
+        <div class="about-text">
+            <h3>راه‌حلی نوین برای سرمایه‌گذاران خرد</h3>
+            <p>ما در کسب‌وکار‌ساز هوشمند باور داریم که هر فردی باید امکان ایجاد درآمد غیرفعال را داشته باشد. به همین دلیل پلتفرمی ساختیم که تمام مراحل راه‌اندازی و مدیریت یک کسب‌وکار اینترنتی را خودکار می‌کند.</p>
+            <p>شما تنها با پرداخت یکبار سرمایه‌گذاری اولیه، صاحب یک فروشگاه اینترنتی کامل می‌شوید که به‌طور خودکار محصولات را تأمین می‌کند، بازاریابی می‌کند، به مشتریان پاسخ می‌دهد و محصولات را ارسال می‌کند.</p>
+            <p>سیستم ما با استفاده از پیشرفته‌ترین APIهای موجود در بازار (Bolt، انار، KW Planner، کیوردچی و ChatGPT) تمام فرآیندها را بهینه‌سازی کرده‌است.</p>
+            <button class="cta-button">مشاهده دموی زنده</button>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="process">
+    <h2 class="section-title">فرآیند راه‌اندازی خودکار</h2>
+    <p class="section-subtitle">چگونه در ۴ مرحله ساده صاحب یک کسب‌وکار اینترنتی شوید</p>
+
+    <div class="process-steps">
+        <div class="step">
+            <div class="step-number">۱</div>
+            <h3>ثبت نام و انتخاب پلن</h3>
+            <p>پلن سرمایه‌گذاری خود را انتخاب و ثبت نام کنید</p>
+            <div class="read-more" data-modal="step1">جزئیات بیشتر <i class="fas fa-chevron-left"></i></div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">۲</div>
+            <h3>پیکربندی فروشگاه</h3>
+            <p>نام دامنه، طراحی و محصولات خود را انتخاب کنید</p>
+            <div class="read-more" data-modal="step2">جزئیات بیشتر <i class="fas fa-chevron-left"></i></div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">۳</div>
+            <h3>راه‌اندازی خودکار</h3>
+            <p>سیستم ما تمام مراحل راه‌اندازی را انجام می‌دهد</p>
+            <div class="read-more" data-modal="step3">جزئیات بیشتر <i class="fas fa-chevron-left"></i></div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">۴</div>
+            <h3>دریافت درآمد</h3>
+            <p>فروشگاه شما شروع به کار کرده و درآمدزایی می‌کند</p>
+            <div class="read-more" data-modal="step4">جزئیات بیشتر <i class="fas fa-chevron-left"></i></div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features">
+    <h2 class="section-title">امکانات انقلابی پلتفرم</h2>
+    <p class="section-subtitle">هر آنچه برای راه‌اندازی یک کسب‌وکار اینترنتی کامل نیاز دارید در یک پلتفرم</p>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-store"></i>
+            </div>
+            <div class="feature-content">
+                <h3>طراحی اتوماتیک فروشگاه</h3>
+                <p>سیستم هوشمند طراحی UI با قابلیت شخصی‌سازی بر اساس نوع محصولات و سلیقه شما</p>
+                <div class="read-more" data-modal="feature1">مشاهده جزئیات <i class="fas fa-chevron-left"></i></div>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="feature-content">
+                <h3>تأمین هوشمند محصولات</h3>
+                <p>اتصال خودکار به سیستم دراپ شیپینگ انار و تأمین هزاران محصول بدون نیاز به انبارداری</p>
+                <div class="read-more" data-modal="feature2">مشاهده جزئیات <i class="fas fa-chevron-left"></i></div>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="feature-content">
+                <h3>سئوی پیشرفته</h3>
+                <p>بهینه‌سازی تکنیکال + تحقیق کلمات کلیدی با KW Planner + تولید محتوای سئو شده با کیوردچی</p>
+                <div class="read-more" data-modal="feature3">مشاهده جزئیات <i class="fas fa-chevron-left"></i></div>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-bullhorn"></i>
+            </div>
+            <div class="feature-content">
+                <h3>بازاریابی خودکار</h3>
+                <p>اتصال به ترب، شبکه‌های اجتماعی، اجرای کمپین‌های ایمیلی و تبلیغاتی بدون نیاز به دخالت شما</p>
+                <div class="read-more" data-modal="feature4">مشاهده جزئیات <i class="fas fa-chevron-left"></i></div>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <div class="feature-content">
+                <h3>پشتیبانی هوشمند</h3>
+                <p>سیستم تیکت هوشمند با قابلیت پاسخگویی خودکار به سوالات مشتریان با استفاده از ChatGPT</p>
+                <div class="read-more" data-modal="feature5">مشاهده جزئیات <i class="fas fa-chevron-left"></i></div>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="feature-content">
+                <h3>داشبورد مدیریتی</h3>
+                <p>نمایش لحظه‌ای آمار فروش، درآمد، ترافیک و عملکرد سیستم در یک پنل کاربری ساده</p>
+                <div class="read-more" data-modal="feature6">مشاهده جزئیات <i class="fas fa-chevron-left"></i></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing" id="pricing">
+    <h2 class="section-title">تعرفه‌های سرمایه‌گذاری</h2>
+    <p class="section-subtitle">یکبار پرداخت، درآمد مادام‌العمر بدون نیاز به کار عملی</p>
+
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <div class="pricing-header">
+                <h3 class="pricing-title">پکیج برنزی</h3>
+                <div class="pricing-subtitle">ایده‌آل برای شروع</div>
+                <div class="price">۳۹.۹۰۰.۰۰۰ <span>تومان</span></div>
+            </div>
+            <div class="pricing-features">
+                <ul>
+                    <li><i class="fas fa-check"></i> طراحی اختصاصی فروشگاه</li>
+                    <li><i class="fas fa-check"></i> تأمین ۱۰۰ محصول پرفروش</li>
+                    <li><i class="fas fa-check"></i> سئوی اولیه و پایه</li>
+                    <li><i class="fas fa-check"></i> اتصال به درگاه پرداخت</li>
+                    <li><i class="fas fa-check"></i> پشتیبانی ۶ ماهه</li>
+                </ul>
+                <button class="cta-button">انتخاب پلن</button>
+            </div>
+        </div>
+
+        <div class="pricing-card popular">
+            <div class="pricing-header">
+                <h3 class="pricing-title">پکیج نقره‌ای</h3>
+                <div class="pricing-subtitle">پرفروش‌ترین پکیج</div>
+                <div class="price">۶۹.۹۰۰.۰۰۰ <span>تومان</span></div>
+            </div>
+            <div class="pricing-features">
+                <ul>
+                    <li><i class="fas fa-check"></i> تمام امکانات پکیج برنزی</li>
+                    <li><i class="fas fa-check"></i> تأمین ۳۰۰ محصول پرفروش</li>
+                    <li><i class="fas fa-check"></i> سئوی پیشرفته + تولید محتوا</li>
+                    <li><i class="fas fa-check"></i> راه‌اندازی سیستم دراپ شیپینگ</li>
+                    <li><i class="fas fa-check"></i> اتصال به شبکه‌های اجتماعی</li>
+                    <li><i class="fas fa-check"></i> پشتیبانی ۱۲ ماهه</li>
+                </ul>
+                <button class="cta-button">انتخاب پلن</button>
+            </div>
+        </div>
+
+        <div class="pricing-card">
+            <div class="pricing-header">
+                <h3 class="pricing-title">پکیج طلایی</h3>
+                <div class="pricing-subtitle">راه‌حل کامل سازمانی</div>
+                <div class="price">۱۲۹.۹۰۰.۰۰۰ <span>تومان</span></div>
+            </div>
+            <div class="pricing-features">
+                <ul>
+                    <li><i class="fas fa-check"></i> تمام امکانات پکیج نقره‌ای</li>
+                    <li><i class="fas fa-check"></i> تأمین نامحدود محصول</li>
+                    <li><i class="fas fa-check"></i> سئوی حرفه‌ای + بک‌لینک‌سازی</li>
+                    <li><i class="fas fa-check"></i> راه‌اندازی کمپین‌های تبلیغاتی</li>
+                    <li><i class="fas fa-check"></i> سیستم CRM پیشرفته</li>
+                    <li><i class="fas fa-check"></i> پشتیبانی ۲۴ ماهه</li>
+                    <li><i class="fas fa-check"></i> مشاوره اختصاصی فروش</li>
+                </ul>
+                <button class="cta-button">انتخاب پلن</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+    <h2 class="section-title">نظرات سرمایه‌گذاران</h2>
+    <p class="section-subtitle">تجربه‌های موفق افرادی که با ما به درآمد پایدار رسیدند</p>
+
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <div class="testimonial-content">
+                بعد از سال‌ها سرمایه‌گذاری در بازارهای مختلف، این سیستم ساده‌ترین و پرسودترین روشی بود که تجربه کردم. فقط با یک سرمایه‌گذاری اولیه، الان ماهانه بین ۱۵ تا ۲۰ میلیون تومان درآمد غیرفعال دارم.
+            </div>
+            <div class="testimonial-author">
+                <div class="author-image">م.ح</div>
+                <div class="author-info">
+                    <h4>محمد حسینی</h4>
+                    <p>سرمایه‌گذار از ۶ ماه پیش</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-content">
+                به عنوان یک خانم خانه‌دار که وقت و تخصص کافی برای کار اینترنتی نداشتم، این سیستم معجزه کرد. فروشگاهم کاملاً خودکار کار می‌کند و من فقط ماهیانه درآمدم را چک می‌کنم.
+            </div>
+            <div class="testimonial-author">
+                <div class="author-image">ف.ر</div>
+                <div class="author-info">
+                    <h4>فاطمه رضایی</h4>
+                    <p>سرمایه‌گذار از ۴ ماه پیش</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-content">
+                پشتیبانی فوق‌العاده و تیم حرفه‌ای. من که هیچ دانش فنی نداشتم، در کمتر از یک هفته فروشگاهم راه‌اندازی شد و بعد از سه ماه به سوددهی رسید. بهترین سرمایه‌گذاری زندگی‌ام بود.
+            </div>
+            <div class="testimonial-author">
+                <div class="author-image">ع.ک</div>
+                <div class="author-info">
+                    <h4>علی کریمی</h4>
+                    <p>سرمایه‌گذار از ۸ ماه پیش</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="cta-content">
+        <h2>آماده سرمایه‌گذاری هوشمند هستید؟</h2>
+        <p>تا ۳۰ مرداد ۱۴۰۴ با ثبت نام در نمایشگاه الکامپ، از تخفیف ۳۰٪ راه‌اندازی فروشگاه بهره‌مند شوید</p>
+        <div class="cta-buttons">
+            <button class="cta-button">رزرو فروشگاه نمونه</button>
+            <button class="btn-secondary">تماس با پشتیبانی</button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3>کسب‌وکار‌ساز هوشمند</h3>
+            <p>پیشرو در راه‌اندازی خودکار کسب‌وکارهای اینترنتی با استفاده از هوش مصنوعی و فناوری‌های روز دنیا</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-aparat"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>لینک‌های مفید</h3>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-chevron-left"></i> صفحه اصلی</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> درباره ما</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> امکانات</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> تعرفه‌ها</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> نمونه فروشگاه‌ها</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>خدمات ما</h3>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-chevron-left"></i> طراحی فروشگاه</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> تأمین محصول</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> سئو و تولید محتوا</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> بازاریابی هوشمند</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> پشتیبانی خودکار</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>تماس با ما</h3>
+            <ul class="contact-info">
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>تهران، سعادت‌آباد، بلوار فرحزادی، پلاک ۱۴۲</div>
+                </li>
+                <li>
+                    <i class="fas fa-phone"></i>
+                    <div>۰۲۱-۸۸۵۶۱۲۳۴</div>
+                </li>
+                <li>
+                    <i class="fas fa-envelope"></i>
+                    <div>info@kasbokar-saz.ir</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © ۱۴۰۴ تمام حقوق برای کسب‌وکار‌ساز هوشمند محفوظ است
+    </div>
+</footer>
+
+<!-- Modals -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">عنوان مودال</h3>
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            محتوای مودال در اینجا قرار می‌گیرد
+        </div>
+    </div>
+</div>
+
+<script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            localStorage.setItem('theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+    });
+
+    // Mobile Menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = document.getElementById('closeMenu');
+
+    hamburger.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
+    });
+
+    closeMenu.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
+            mobileMenu.classList.remove('active');
+        }
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+
+            mobileMenu.classList.remove('active');
+        });
+    });
+
+    // Sticky header
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        header.classList.toggle('sticky', window.scrollY > 100);
+    });
+
+    // Animation on scroll
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animated');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.feature-card, .pricing-card, .about-image, .step, .testimonial-card').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Modal functionality
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+
+    const modalContents = {
+        feature1: {
+            title: "طراحی اتوماتیک فروشگاه",
+            content: `
+                    <p>سیستم طراحی هوشمند ما با استفاده از الگوریتم‌های پیشرفته هوش مصنوعی، فروشگاه شما را بر اساس سلیقه و نیازهای کسب‌وکار شما طراحی می‌کند.</p>
+                    <h4>ویژگی‌های کلیدی:</h4>
+                    <ul>
+                        <li>طراحی ریسپانسیو و سازگار با همه دستگاه‌ها</li>
+                        <li>انتخاب خودکار رنگ‌بندی بر اساس نوع محصولات</li>
+                        <li>چیدمان هوشمند المان‌های فروشگاه</li>
+                        <li>قابلیت شخصی‌سازی آسان توسط کاربر</li>
+                        <li>پشتیبانی از تم‌های مختلف و تغییرپذیر</li>
+                    </ul>
+                    <p>این سیستم با استفاده از پلتفرم Bolt پیاده‌سازی شده و به شما امکان می‌دهد بدون نیاز به دانش فنی، فروشگاهی حرفه‌ای داشته باشید.</p>
+                `
+        },
+        feature2: {
+            title: "تأمین هوشمند محصولات",
+            content: `
+                    <p>با استفاده از سیستم دراپ شیپینگ انار، هزاران محصول با کیفیت را بدون نیاز به انبارداری و مدیریت موجودی به فروشگاه خود اضافه کنید.</p>
+                    <h4>مزایای اصلی:</h4>
+                    <ul>
+                        <li>اتصال خودکار به بیش از ۱۰۰ تامین‌کننده معتبر</li>
+                        <li>به‌روزرسانی خودکار قیمت‌ها و موجودی محصولات</li>
+                        <li>مدیریت خودکار سفارشات و ارسال به مشتریان</li>
+                        <li>پشتیبانی از محصولات فیزیکی و دیجیتال</li>
+                        <li>گزارش‌گیری دقیق از عملکرد فروش محصولات</li>
+                    </ul>
+                    <p>سیستم ما به صورت خودکار سفارشات را به تامین‌کننده ارسال کرده و مراحل پردازش و ارسال را پیگیری می‌کند.</p>
+                `
+        },
+        step1: {
+            title: "مرحله ۱: ثبت نام و انتخاب پلن",
+            content: `
+                    <p>در این مرحله شما با مراجعه به سایت ما و پرکردن فرم ثبت نام، پلن سرمایه‌گذاری مناسب خود را انتخاب می‌کنید.</p>
+                    <h4>مراحل انجام:</h4>
+                    <ul>
+                        <li>پرکردن فرم ثبت نام با اطلاعات شخصی</li>
+                        <li>انتخاب یکی از پلن‌های برنزی، نقره‌ای یا طلایی</li>
+                        <li>پرداخت هزینه اولیه از طریق درگاه بانکی</li>
+                        <li>تایید اطلاعات توسط تیم پشتیبانی</li>
+                        <li>فعال‌سازی حساب کاربری در کمتر از ۲۴ ساعت</li>
+                    </ul>
+                    <p>پس از تکمیل این مرحله، تیم پشتیبانی ما با شما تماس گرفته و مراحل بعدی را راهنمایی می‌کند.</p>
+                `
+        },
+        step2: {
+            title: "مرحله ۲: پیکربندی فروشگاه",
+            content: `
+                    <p>در این مرحله شما فروشگاه خود را شخصی‌سازی می‌کنید و تنظیمات اولیه را انجام می‌دهید.</p>
+                    <h4>تنظیمات قابل انجام:</h4>
+                    <ul>
+                        <li>انتخاب نام دامنه اختصاصی برای فروشگاه</li>
+                        <li>انتخاب طرح و رنگ‌بندی از بین گزینه‌های پیشنهادی</li>
+                        <li>تعیین دسته‌بندی محصولات و افزودن محصولات اولیه</li>
+                        <li>تنظیم روش‌های پرداخت و ارسال</li>
+                        <li>تعیین سیاست‌های بازگشت و ضمانت</li>
+                    </ul>
+                    <p>این مرحله معمولاً در کمتر از یک ساعت تکمیل می‌شود و نیاز به تخصص خاصی ندارد.</p>
+                `
+        }
+    };
+
+    for (let i = 3; i <= 6; i++) {
+        modalContents[`feature${i}`] = {
+            title: `امکان ${i}`,
+            content: `
+                    <p>توضیحات کامل و جزئیات فنی این امکان در این بخش ارائه می‌شود.</p>
+                    <h4>ویژگی‌های اصلی:</h4>
+                    <ul>
+                        <li>ویژگی اول و مزایای آن</li>
+                        <li>ویژگی دوم و کاربردهای آن</li>
+                        <li>نحوه عملکرد سیستم در این بخش</li>
+                        <li>پشتیبانی فنی و امنیتی</li>
+                        <li>گزارش‌گیری و آنالیز عملکرد</li>
+                    </ul>
+                    <p>این سیستم با استفاده از بهترین تکنولوژی‌های روز دنیا پیاده‌سازی شده و به صورت مداوم به‌روزرسانی می‌شود.</p>
+                `
+        };
+    }
+
+    for (let i = 3; i <= 4; i++) {
+        modalContents[`step${i}`] = {
+            title: `مرحله ${i}`,
+            content: `
+                    <p>توضیحات کامل و جزئیات این مرحله از فرآیند راه‌اندازی در این بخش ارائه می‌شود.</p>
+                    <h4>مراحل انجام کار:</h4>
+                    <ul>
+                        <li>مرحله اول و اقدامات مورد نیاز</li>
+                        <li>مرحله دوم و زمان‌بندی اجرا</li>
+                        <li>نحوه نظارت و کنترل کیفیت</li>
+                        <li>تحویل نهایی و راه‌اندازی</li>
+                        <li>پشتیبانی پس از راه‌اندازی</li>
+                    </ul>
+                    <p>این فرآیند به صورت کاملاً خودکار انجام شده و نیازی به دخالت شما ندارد.</p>
+                `
+        };
+    }
+
+    document.querySelectorAll('.read-more').forEach(button => {
+        button.addEventListener('click', () => {
+            const modalId = button.getAttribute('data-modal');
+            const content = modalContents[modalId];
+
+            if (content) {
+                modalTitle.textContent = content.title;
+                modalBody.innerHTML = content.content;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    });
+
+    closeModal.addEventListener('click', () => {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+    // Parallax effect for hero background
+    window.addEventListener('scroll', () => {
+        const heroBg = document.querySelector('.hero-bg');
+        let scrollPosition = window.pageYOffset;
+        heroBg.style.transform = 'translateY(' + scrollPosition * 0.5 + 'px)';
+    });
+</script>
+</body>
+</html>
